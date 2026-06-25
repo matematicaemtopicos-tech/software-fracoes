@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório Digital de Frações</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+<section id="tela-login">
+
+    <div class="login-card">
+
+        <h1>Laboratório Digital de Frações</h1>
+
+        <p>Antes de começar, informe seu perfil.</p>
+
+        <label for="nomeAluno">Nome ou apelido</label>
+
+        <input type="text" id="nomeAluno" placeholder="Exemplo: Maria, João, Aluno 01">
+
+        <label for="turmaAluno">Turma</label>
+
+        <input type="text" id="turmaAluno" placeholder="Exemplo: 6º Ano A">
+
+        <h3>Escolha um avatar</h3>
+
+        <div id="opcoes-avatar">
+            <button onclick="selecionarAvatar('🐱')">🐱</button>
+            <button onclick="selecionarAvatar('🐶')">🐶</button>
+            <button onclick="selecionarAvatar('🦊')">🦊</button>
+            <button onclick="selecionarAvatar('🐼')">🐼</button>
+            <button onclick="selecionarAvatar('🐸')">🐸</button>
+        </div>
+
+        <p id="avatarSelecionado">Avatar selecionado: 🐱</p>
+
+        <h3>Modo de uso</h3>
+
+        <div class="modo-uso">
+
+            <label>
+                <input type="radio" name="modoUso" value="estudante" checked>
+                Estudante
+            </label>
+
+            <label>
+                <input type="radio" name="modoUso" value="professor">
+                Professor
+            </label>
+
+        </div>
+
+        <button id="btnEntrar" onclick="entrarNoSistema()">
+            Entrar
+        </button>
+
+        <p id="erroPerfil"></p>
+
+    </div>
+
+</section>
+
+<section id="tela-retorno" class="oculto">
+
+    <div class="login-card">
+
+        <h1>Bem-vindo(a) de volta!</h1>
+
+        <p id="textoRetornoPerfil">
+            Encontramos um perfil salvo.
+        </p>
+
+        <div id="resumoRetorno">
+            Carregando progresso...
+        </div>
+
+        <button onclick="continuarDeOndeParei()">
+            Continuar de onde parei
+        </button>
+
+        <button onclick="abrirMenuInicial()">
+            Escolher outra atividade
+        </button>
+
+        <button onclick="reiniciarTudoDoRetorno()" class="botao-secundario">
+            Reiniciar meus dados
+        </button>
+
+        <button onclick="trocarPerfil()" class="botao-secundario">
+            Trocar perfil
+        </button>
+
+    </div>
+
+</section>
+
+<section id="sistema" class="oculto">
+
+<header>
+    <h1>Laboratório Digital de Frações</h1>
+    <p>Explorando frações por meio de interação, construção e investigação.</p>
+</header>
+
+<section id="perfil-ativo">
+
+    <div>
+        <strong id="perfilNome">🐱 Estudante</strong>
+        <span id="perfilTurma">Turma não informada</span>
+    </div>
+
+    <button onclick="trocarPerfil()">
+        Trocar perfil
+    </button>
+
+</section>
+
+<section id="painel-superior">
+
+    <div class="card-info">
+        <h3>Pontos</h3>
+        <span id="pontuacao">0</span>
+    </div>
+
+    <div class="card-info">
+        <h3>Missão</h3>
+        <span id="numeroQuestao">0</span>
+    </div>
+
+    <div class="card-info">
+        <h3>Tentativas</h3>
+        <span id="tentativas">0</span>
+    </div>
+
+    <div class="card-info">
+        <h3>Tempo</h3>
+        <span id="cronometro">00:00</span>
+    </div>
+
+</section>
+
+<section id="painel-configuracao">
+
+    <h2>Configuração da Atividade</h2>
+
+    <div class="grupo-configuracao">
+
+        <div>
+            <h3>Nível matemático</h3>
+
+            <button onclick="definirNivelMatematico('basico')">Básico</button>
+            <button onclick="definirNivelMatematico('intermediario')">Intermediário</button>
+            <button onclick="definirNivelMatematico('avancado')">Avançado</button>
+        </div>
+
+        <div>
+            <h3>Tipo de apoio</h3>
+
+            <button onclick="definirTipoApoio('descoberta')">Descoberta</button>
+            <button onclick="definirTipoApoio('guiado')">Guiado</button>
+            <button onclick="definirTipoApoio('intensivo')">Intensivo</button>
+        </div>
+
+    </div>
+
+    <p id="resumo-configuracao">
+        Nível atual: Básico | Apoio atual: Guiado
+    </p>
+
+</section>
+
+<section id="painel-progresso">
+
+    <h2 id="tituloTrilha">Trilha 1 — Representações de Frações</h2>
+
+    <p id="textoProgresso">
+        Missão 0 de 12
+    </p>
+
+    <div id="barra-progresso">
+        <div id="progresso-preenchido"></div>
+    </div>
+
+    <p id="estrelasMissao">
+        Estrelas: ainda não avaliadas
+    </p>
+
+</section>
+
+<section id="menu">
+
+    <button onclick="abrirMundo('construcao')">1.1 Construção de Frações</button>
+    <button onclick="abrirMundo('visual-fracao')">1.2 Visual → Fração</button>
+    <button onclick="abrirMundo('fracao-visual')">1.3 Fração → Visual</button>
+    <button onclick="abrirMundo('verbal-fracao')">1.4 Verbal → Fração</button>
+    <button onclick="abrirMundo('fracao-verbal')">1.5 Fração → Verbal</button>
+
+    <button onclick="abrirMundo('quociente')">2.1 Fração como Quociente</button>
+    <button onclick="abrirMundo('operador')">2.2 Fração como Operador</button>
+    <button onclick="abrirMundo('razao')">2.3 Fração como Razão</button>
+    <button onclick="abrirMundo('medida')">2.4 Fração como Medida</button>
+    <button onclick="abrirMundo('numero')">2.5 Fração como Número</button>
+
+    <button onclick="abrirMundo('equivalencia')">3.1 Frações Equivalentes</button>
+
+    <button onclick="reiniciarSistema()">Reiniciar</button>
+
+</section>
+
+<main>
+
+    <section id="area-jogo">
+
+        <div class="mensagem-inicial">
+            <h2>Bem-vindo!</h2>
+            <p>Escolha uma atividade no menu.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<section id="painel-tutorial">
+
+    <h2>Tutorial do Aluno</h2>
+
+    <div id="tutorial-aluno">
+        As explicações aparecerão aqui quando forem necessárias.
+    </div>
+
+    <button onclick="mostrarOrientacaoProfessor()">
+        Ver orientação ao professor
+    </button>
+
+    <div id="tutorial-professor">
+        A orientação pedagógica aparecerá aqui.
+    </div>
+
+</section>
+
+<section id="painel-desempenho">
+
+    <h2>Desempenho do Aluno</h2>
+
+    <div class="estatisticas">
+
+        <div class="card-estatistica">
+            <h3>Acertos</h3>
+            <span id="totalAcertos">0</span>
+        </div>
+
+        <div class="card-estatistica">
+            <h3>Erros</h3>
+            <span id="totalErros">0</span>
+        </div>
+
+        <div class="card-estatistica">
+            <h3>Missões</h3>
+            <span id="totalQuestoes">0</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="painel-diagnostico">
+
+    <h2>Painel Diagnóstico do Professor</h2>
+
+    <p>
+        Este painel resume os tipos de erro registrados durante as atividades.
+    </p>
+
+    <div class="diagnostico-grid">
+
+        <div class="card-diagnostico">
+            <h3>Erro de inversão</h3>
+            <span id="diagErroInversao">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Erro de numerador</h3>
+            <span id="diagErroNumerador">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Erro de denominador</h3>
+            <span id="diagErroDenominador">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Resposta incompleta</h3>
+            <span id="diagRespostaIncompleta">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Faltaram partes</h3>
+            <span id="diagErroFalta">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Partes em excesso</h3>
+            <span id="diagErroExcesso">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Erro de quociente</h3>
+            <span id="diagErroQuociente">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Erro de operação</h3>
+            <span id="diagErroOperacao">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Erro de metade</h3>
+            <span id="diagErroMetade">0</span>
+        </div>
+
+        <div class="card-diagnostico">
+            <h3>Erro parte-todo</h3>
+            <span id="diagErroParteTodo">0</span>
+        </div>
+
+    </div>
+
+    <div id="diagnosticoInterpretacao">
+        Ainda não há dados suficientes para interpretação.
+    </div>
+
+</section>
+
+<section id="painel-historico">
+
+    <h2>Histórico de Resolução</h2>
+
+    <div id="historico">
+        Nenhum registro encontrado.
+    </div>
+
+</section>
+
+</section>
+
+<script src="js/perfil.js"></script>
+<script src="js/configuracao.js"></script>
+<script src="js/fracoes.js"></script>
+<script src="js/pontuacao.js"></script>
+<script src="js/armazenamento.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/tutoriais.js"></script>
+<script src="js/diagnostico.js"></script>
+
+<script src="js/dados/missoes.js"></script>
+<script src="js/dados/representacoes.js"></script>
+<script src="js/dados/verbalizacoes.js"></script>
+<script src="js/dados/quociente.js"></script>
+<script src="js/dados/operador.js"></script>
+<script src="js/dados/razao.js"></script>
+<script src="js/dados/medida.js"></script>
+<script src="js/dados/numero.js"></script>
+<script src="js/dados/equivalencia.js"></script>
+
+<script src="mundos/construcao.js"></script>
+<script src="mundos/visualParaFracao.js"></script>
+<script src="mundos/fracaoParaVisual.js"></script>
+<script src="mundos/verbalParaFracao.js"></script>
+<script src="mundos/fracaoParaVerbal.js"></script>
+<script src="mundos/quociente.js"></script>
+<script src="mundos/operador.js"></script>
+<script src="mundos/razao.js"></script>
+<script src="mundos/medida.js"></script>
+<script src="mundos/numero.js"></script>
+<script src="mundos/equivalencia.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

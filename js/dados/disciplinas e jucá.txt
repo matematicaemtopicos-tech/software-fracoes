@@ -1,0 +1,25 @@
+Tenho duas planilhas separadas, uma para o ensino fundamental e uma para o ensino médio quero juntar as linhas, mas 
+preciso que, por exemplo, depois de todas as linhas da DRE de alta floresta do ensino fundamental, entrem todas as linhas 
+da DRE de alta floresta do ensino médio. cada arquivo tem 13 DRES, a estrutura das linhas é:
+
+
+ENSINO FUNDAMENTAL
+
+DRE	RelaçãoSerieAluno	Disciplina	total_alunos	alunos_sem_nota	perc_sem_nota	alunos_abaixo_6	perc_abaixo_6
+DRE ALTA FLORESTA	ENSINO FUNDAMENTAL - 1º ANO	Arte	9	9	100	0	0
+
+
+ENSINO MÉDIO
+
+DRE	Relação Série Aluno	Disciplina	total_alunos	alunos_sem_nota	perc_sem_nota	alunos_abaixo_6	perc_abaixo_6
+DRE ALTA FLORESTA	ENSINO MÉDIO - 1º ANO	Arte	1488	22	1,5	121	8,1
+
+
+
+
+Práticas educativas dos professores de matemática
+
+
+decolonialidade 
+
+fazer uma proposta de prática educativa para sala de aula trabalhando a deconolialidade na matemática a partir da leitura dos textos

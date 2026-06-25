@@ -1,0 +1,789 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f7fb;
+    padding:20px;
+    color:#333;
+}
+
+.oculto{
+    display:none !important;
+}
+
+#tela-login{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.login-card{
+    width:100%;
+    max-width:520px;
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+.login-card h1{
+    color:#1565c0;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.login-card p{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.login-card label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.login-card input[type="text"]{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+#opcoes-avatar{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:15px 0;
+}
+
+#opcoes-avatar button{
+    font-size:28px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#e3f2fd;
+}
+
+#opcoes-avatar button:hover{
+    background:#bbdefb;
+    transform:scale(1.08);
+}
+
+#avatarSelecionado{
+    font-weight:bold;
+    color:#1565c0;
+}
+
+.modo-uso{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    margin:15px 0;
+}
+
+#btnEntrar{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#1565c0;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+#btnEntrar:hover{
+    background:#0d47a1;
+}
+
+#erroPerfil{
+    color:red;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+header h1{
+    color:#1565c0;
+    margin-bottom:10px;
+}
+
+#perfil-ativo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+#perfil-ativo strong{
+    display:block;
+    font-size:20px;
+    color:#1565c0;
+}
+
+#perfil-ativo span{
+    display:block;
+    margin-top:5px;
+}
+
+#perfil-ativo button{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    background:#c62828;
+    color:white;
+    cursor:pointer;
+}
+
+#painel-superior{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.card-info{
+    flex:1;
+    min-width:150px;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.card-info span{
+    display:block;
+    font-size:28px;
+    font-weight:bold;
+    margin-top:10px;
+    color:#1565c0;
+}
+
+#painel-configuracao,
+#painel-progresso{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+#painel-configuracao h2,
+#painel-progresso h2{
+    margin-bottom:15px;
+    color:#1565c0;
+}
+
+.grupo-configuracao{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.grupo-configuracao div{
+    flex:1;
+    min-width:260px;
+}
+
+.grupo-configuracao h3{
+    margin-bottom:10px;
+}
+
+.grupo-configuracao button{
+    padding:10px 14px;
+    margin:4px;
+    border:none;
+    border-radius:8px;
+    background:#eeeeee;
+    cursor:pointer;
+}
+
+.grupo-configuracao button:hover{
+    background:#bbdefb;
+}
+
+#resumo-configuracao{
+    margin-top:15px;
+    font-weight:bold;
+    color:#444;
+}
+
+#textoProgresso{
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+#barra-progresso{
+    width:100%;
+    height:24px;
+    background:#e0e0e0;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+#progresso-preenchido{
+    width:0%;
+    height:100%;
+    background:#42a5f5;
+    transition:.3s;
+}
+
+#estrelasMissao{
+    font-size:20px;
+    font-weight:bold;
+    color:#f9a825;
+}
+
+#menu{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+#menu button,
+#painel-tutorial button{
+    padding:12px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#1565c0;
+    color:white;
+    font-size:16px;
+}
+
+#menu button:hover,
+#painel-tutorial button:hover{
+    transform:scale(1.03);
+}
+
+#area-jogo{
+    background:white;
+    min-height:350px;
+    border-radius:10px;
+    padding:25px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.mensagem-inicial{
+    text-align:center;
+    margin-top:60px;
+}
+
+.questao{
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.subtitulo-missao{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.area-arrastar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin:20px 0;
+}
+
+.peca-fracao,
+.numero-arrastavel{
+    width:70px;
+    height:55px;
+    border-radius:8px;
+    background:#42a5f5;
+    color:white;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:grab;
+    box-shadow:0 3px 6px rgba(0,0,0,.2);
+    user-select:none;
+}
+
+.numero-arrastavel{
+    background:#7e57c2;
+    font-size:24px;
+}
+
+.peca-fracao:active,
+.numero-arrastavel:active{
+    cursor:grabbing;
+}
+
+.area-soltar{
+    min-height:130px;
+    border:3px dashed #1565c0;
+    border-radius:12px;
+    margin:25px auto;
+    padding:15px;
+    max-width:700px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    background:#e3f2fd;
+}
+
+.area-soltar.destaque{
+    background:#bbdefb;
+}
+
+.unidade-visual{
+    display:flex;
+    justify-content:center;
+    gap:4px;
+    margin:20px auto;
+    flex-wrap:wrap;
+}
+
+.bloco{
+    width:50px;
+    height:50px;
+    border:1px solid #444;
+    background:white;
+}
+
+.preenchido{
+    background:#42a5f5;
+}
+
+.vazio{
+    background:white;
+}
+
+.area-resposta-fracao{
+    width:180px;
+    margin:25px auto;
+    text-align:center;
+}
+
+.caixa-numero-fracao{
+    min-height:70px;
+    border:3px dashed #7e57c2;
+    border-radius:12px;
+    background:#ede7f6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#4527a0;
+}
+
+.caixa-numero-fracao.destaque{
+    background:#d1c4e9;
+}
+
+.linha-fracao{
+    height:4px;
+    background:#333;
+    margin:8px 0;
+    border-radius:4px;
+}
+
+/* MUNDO 1.4 — VERBAL → FRAÇÃO */
+
+.enunciado-verbal{
+    max-width:700px;
+    margin:25px auto;
+    padding:20px;
+    background:#fff8e1;
+    border-left:6px solid #f9a825;
+    border-radius:10px;
+    font-size:22px;
+    line-height:1.5;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* MUNDO 1.5 — FRAÇÃO → VERBAL */
+
+.fracao-destaque{
+    width:180px;
+    margin:25px auto;
+    padding:20px;
+    background:#ede7f6;
+    border:3px solid #7e57c2;
+    border-radius:14px;
+    text-align:center;
+    font-size:42px;
+    font-weight:bold;
+    color:#4527a0;
+}
+
+.alternativas-verbal{
+    max-width:800px;
+    margin:25px auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.alternativa-verbal{
+    width:100%;
+    padding:16px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    font-size:17px;
+    line-height:1.4;
+    text-align:left;
+}
+
+.alternativa-verbal:hover{
+    background:#e3f2fd;
+    border-color:#1565c0;
+}
+
+.alternativa-verbal.selecionada{
+    background:#ede7f6;
+    border-color:#7e57c2;
+    font-weight:bold;
+}
+
+.feedback{
+    text-align:center;
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.correto{
+    color:green;
+}
+
+.errado{
+    color:red;
+}
+
+.botoes-missao{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.botoes-missao button{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    background:#2e7d32;
+    color:white;
+    cursor:pointer;
+}
+
+#painel-tutorial,
+#painel-desempenho,
+#painel-diagnostico,
+#painel-historico{
+    margin-top:25px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+#tutorial-aluno{
+    margin:15px 0;
+    padding:15px;
+    background:#fff8e1;
+    border-left:5px solid #f9a825;
+    border-radius:6px;
+    line-height:1.5;
+}
+
+#tutorial-professor{
+    display:none;
+    margin-top:15px;
+    padding:15px;
+    background:#ede7f6;
+    border-left:5px solid #5e35b1;
+    border-radius:6px;
+    line-height:1.5;
+}
+
+.estatisticas,
+.diagnostico-grid{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.card-estatistica,
+.card-diagnostico{
+    flex:1;
+    min-width:150px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    text-align:center;
+    padding:15px;
+}
+
+.card-estatistica span,
+.card-diagnostico span{
+    display:block;
+    margin-top:10px;
+    font-size:30px;
+    font-weight:bold;
+    color:#1565c0;
+}
+
+#diagnosticoInterpretacao{
+    margin-top:20px;
+    padding:15px;
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    border-radius:8px;
+    line-height:1.5;
+}
+
+#historico{
+    margin-top:15px;
+    max-height:300px;
+    overflow-y:auto;
+}
+
+.item-historico{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+.item-acerto{
+    border-left:5px solid green;
+}
+
+.item-erro{
+    border-left:5px solid red;
+}
+
+@media(max-width:768px){
+
+    #painel-superior,
+    .estatisticas,
+    .diagnostico-grid,
+    .grupo-configuracao{
+        flex-direction:column;
+    }
+
+    #perfil-ativo{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .peca-fracao,
+    .numero-arrastavel{
+        width:60px;
+        height:50px;
+    }
+
+    .bloco{
+        width:40px;
+        height:40px;
+    }
+
+    .enunciado-verbal{
+        font-size:18px;
+        padding:15px;
+    }
+
+    .fracao-destaque{
+        width:150px;
+        font-size:34px;
+    }
+
+    .alternativa-verbal{
+        font-size:15px;
+    }
+
+}
+
+
+/**********************************************************************
+ * TELA DE RETORNO
+ *********************************************************************/
+
+#tela-retorno{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+#resumoRetorno{
+    margin:20px 0;
+    padding:15px;
+    background:#e3f2fd;
+    border-left:5px solid #1565c0;
+    border-radius:8px;
+    line-height:1.6;
+    text-align:left;
+}
+
+#tela-retorno button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:16px;
+}
+
+#tela-retorno button:first-of-type{
+    background:#1565c0;
+    color:white;
+}
+
+#tela-retorno button:first-of-type:hover{
+    background:#0d47a1;
+}
+
+.botao-secundario{
+    background:#eeeeee !important;
+    color:#333 !important;
+}
+
+.botao-secundario:hover{
+    background:#d5d5d5 !important;
+}
+
+
+/**********************************************************************
+ * TRILHA 2.4 — FRAÇÃO COMO MEDIDA
+ * Reta numérica
+ *********************************************************************/
+
+.reta-medida{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin:30px auto;
+    padding:20px;
+    background:#e3f2fd;
+    border-radius:12px;
+    max-width:900px;
+}
+
+.ponto-reta{
+    width:55px;
+    height:45px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#1565c0;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 2px 5px rgba(0,0,0,.15);
+}
+
+.ponto-reta:hover{
+    transform:scale(1.08);
+    background:#bbdefb;
+}
+
+.ponto-selecionado{
+    background:#1565c0 !important;
+    color:white !important;
+    transform:scale(1.1);
+}
+
+@media(max-width:768px){
+
+    .ponto-reta{
+        width:48px;
+        height:42px;
+        font-size:13px;
+    }
+
+    .reta-medida{
+        gap:6px;
+        padding:12px;
+    }
+
+}
+
+/**********************************************************************
+ * ALTERNATIVAS — MÚLTIPLA ESCOLHA
+ *********************************************************************/
+
+.alternativas{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin:30px auto;
+    max-width:800px;
+}
+
+.alternativa{
+    min-width:130px;
+    padding:18px 25px;
+    border:none;
+    border-radius:12px;
+    background:#e3f2fd;
+    color:#1565c0;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 3px 7px rgba(0,0,0,.15);
+}
+
+.alternativa:hover{
+    background:#bbdefb;
+    transform:scale(1.05);
+}
+
+.alternativa-selecionada{
+    background:#1565c0 !important;
+    color:white !important;
+    transform:scale(1.08);
+}
+
+@media(max-width:768px){
+
+    .alternativas{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .alternativa{
+        width:90%;
+        font-size:20px;
+    }
+
+}

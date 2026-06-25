@@ -1,0 +1,41 @@
+planilha A
+Mande completo, essa é a regra, por favor
+
+
+pode enviar
+
+
+funcionou
+
+mande o arquivo completo
+
+pode continuar
+
+funcionou, mas não seria interessante criar uma reta mesmo? em que ele pudesse arrastar o número?
+
+preciso dos arquivos completos
+
+
+pode me explicar o que significa cada resultado e gerar o write que retorna cada resulta em uma aba diferente?
+
+
+fic260243
+
+ProfMat277
+
+Autor
+Título
+Instituição/local e ano
+Objetivo
+Metodologia de pesquisa
+Prática pedagógica
+
+
+O próximo arquivo será o bloco da Trilha 3.2 dentro do app.js (índices, progresso, histórico e finalização). Isso costuma ser o que gera mais erros, então é melhor fazermos em seguida de forma completa.
+
+
+
+
+
+
+
